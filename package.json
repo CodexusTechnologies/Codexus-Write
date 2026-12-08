@@ -1,0 +1,121 @@
+{
+  "name": "codexus-write",
+  "productName": "Codexus Write",
+  "version": "1.0.0",
+  "description": "Codexus Write is a complete writing studio for documents, reports, letters and books on Windows, macOS, Android, iOS and HarmonyOS.",
+  "homepage": "https://github.com/CodexusTechnologies/Codexus-Write",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodexusTechnologies/Codexus-Write.git"
+  },
+  "author": {
+    "name": "Codexus Technologies",
+    "url": "https://github.com/CodexusTechnologies"
+  },
+  "license": "MIT",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/check.mjs",
+    "screenshots": "python3 scripts/screenshots.py && python3 scripts/make_banner.py",
+    "icons": "python3 scripts/make_icons.py",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "mobile:sync": "cap sync",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios",
+    "harmony:sync": "node scripts/harmony-sync.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.3.8",
+    "@capacitor/cli": "8.3.8",
+    "@capacitor/core": "8.3.8",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/ios": "8.3.8",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.codexus.write",
+    "productName": "Codexus Write",
+    "copyright": "Copyright © 2026 Codexus Technologies",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**/*",
+      "src/**/*",
+      "package.json",
+      "!src/sw.js"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "cxw",
+        "name": "Codexus Write Document",
+        "description": "Codexus Write Document",
+        "role": "Editor",
+        "icon": "icon"
+      },
+      {
+        "ext": "docx",
+        "name": "Word Document",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Codexus Write",
+      "artifactName": "Codexus-Write-Setup-${version}-Windows-${arch}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "Codexus-Write-${version}-macOS-universal.${ext}"
+    },
+    "dmg": {
+      "title": "Codexus Write ${version}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Office",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "Codexus Technologies",
+      "artifactName": "Codexus-Write-${version}-Linux-${arch}.${ext}"
+    }
+  }
+}

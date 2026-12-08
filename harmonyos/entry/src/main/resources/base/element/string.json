@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "Codexus Write writing studio" },
+    { "name": "EntryAbility_desc", "value": "Write and edit documents" },
+    { "name": "EntryAbility_label", "value": "Codexus Write" }
+  ]
+}

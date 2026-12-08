@@ -1,0 +1,9 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "codexus-write",
+  "version": "1.0.0",
+  "description": "Codexus Write for HarmonyOS",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

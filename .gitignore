@@ -1,0 +1,29 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+*.keystore
+*.jks
+
+# iOS build output
+ios/App/build/
+ios/App/Pods/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# HarmonyOS build output
+harmonyos/**/build/
+harmonyos/oh_modules/
+harmonyos/.hvigor/
+harmonyos/local.properties
+harmonyos/entry/src/main/resources/rawfile/app/

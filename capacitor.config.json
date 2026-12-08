@@ -1,0 +1,19 @@
+{
+  "appId": "com.codexus.write",
+  "appName": "Codexus Write",
+  "webDir": "src",
+  "android": {
+    "backgroundColor": "#eef1f8"
+  },
+  "ios": {
+    "backgroundColor": "#eef1f8",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#2f55d4",
+      "showSpinner": false
+    }
+  }
+}

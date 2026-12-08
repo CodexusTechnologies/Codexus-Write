@@ -1,0 +1,15 @@
+/* Print and PDF output */
+/* @page size and margins are injected at print time from the Layout settings */
+html, body { overflow: visible !important; height: auto !important; background: #fff !important; }
+.titlebar, .ribbon-tabs, .ribbon, .statusbar, .pane, .popover, .backstage, .findbar, .toast, .splash, .modal-back, .focus-exit { display: none !important; }
+.app { display: block !important; height: auto !important; }
+.workspace, .canvas { display: block !important; overflow: visible !important; }
+.page-wrap { padding: 0 !important; display: block !important; }
+.page { zoom: 1 !important; margin: 0 !important; box-shadow: none !important; background: #fff !important; background-image: none !important; color: #000 !important; width: auto !important; min-height: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+.page-header:empty, .page-footer:empty { display: none; }
+.watermark { position: fixed; }
+.doc .page-break { border: 0; margin: 0; }
+.doc .page-break::after { display: none; }
+.doc mark.cmt, .doc mark.find-hit { background: none; border: 0; }
+.doc h1, .doc h2, .doc h3 { break-after: avoid; }
+.doc table, .doc img, .doc pre, .doc blockquote { break-inside: avoid; }
