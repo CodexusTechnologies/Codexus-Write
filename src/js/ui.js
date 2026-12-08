@@ -137,6 +137,7 @@
       if (it.col) return '<div class="rcol">' + it.col.map(UI.renderItem).join('') + '</div>';
       if (it.row) return '<div class="rrow">' + it.row.map(UI.renderItem).join('') + '</div>';
       if (it.html) return it.html;
+      if (it.htmlFn) return it.htmlFn();
       if (it.select === 'font') return '<select class="rsel font" id="selFont" title="Font">' + FONTS.map((f) => '<option style="font-family:' + f + '">' + f + '</option>').join('') + '</select>';
       if (it.select === 'size') return '<select class="rsel size" id="selSize" title="Font size">' + SIZES.map((s) => '<option>' + s + '</option>').join('') + '</select>';
       if (it.styles) return '<div class="styles-gallery">' + [['normal', 'Normal', 'font-size:12px'], ['title', 'Title', 'font-size:17px;font-weight:700'], ['h1', 'Heading 1', 'font-size:15px;font-weight:650;color:#1f3fa8'], ['h2', 'Heading 2', 'font-size:13.5px;font-weight:650;color:#2f55d4'], ['h3', 'Heading 3', 'font-size:12.5px;font-weight:650'], ['quote', 'Quote', 'font-style:italic;font-size:12px;color:#55607e']].map(([id, n, st]) => '<button class="style-chip" data-cmd="style" data-arg="' + id + '" title="' + n + '"><span class="s-prev" style="' + st + '">AaBbCc</span><span class="s-name">' + n + '</span></button>').join('') + '</div>';
@@ -155,7 +156,7 @@
     openBackstage(section) {
       const bs = $('#backstage');
       bs.hidden = false;
-      const nav = [['new', 'filePlus', 'New'], ['open', 'open', 'Open'], ['recent', 'clock', 'Recent'], ['-'], ['save', 'save', 'Save'], ['export', 'download', 'Export'], ['print', 'print', 'Print'], ['share', 'share', 'Share'], ['-'], ['info', 'info', 'Properties'], ['about', 'sparkles', 'About']];
+      const nav = [['new', 'filePlus', 'New'], ['open', 'open', 'Open'], ['recent', 'clock', 'Recent'], ['-'], ['save', 'save', 'Save'], ['export', 'download', 'Export'], ['print', 'print', 'Print'], ['share', 'share', 'Share'], ['history', 'clock', 'Version history'], ['-'], ['info', 'info', 'Properties'], ['protect', 'lock', 'Protect'], ['options', 'settings', 'Options'], ['about', 'sparkles', 'About']];
       bs.innerHTML = '<div class="bs-nav"><button class="bs-back" data-bs="close">' + I('undo') + '<span>Back to document</span></button>' +
         nav.map((n) => n[0] === '-' ? '<div class="bs-sep"></div>' : '<button class="bs-item' + (n[0] === section ? ' on' : '') + '" data-bs="' + n[0] + '">' + I(n[1]) + '<span>' + n[2] + '</span></button>').join('') +
         '</div><div class="bs-main" id="bsMain"></div>';

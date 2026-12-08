@@ -80,3 +80,15 @@ python3 scripts/make_icons.py      # every platform icon and splash from brandin
 npm run serve &                     # then
 npm run screenshots                 # README screenshots and banner
 ```
+
+## Tests
+
+`tests/e2e_test.py` drives the real app in Chromium and checks 170 behaviours: every ribbon command, keyboard shortcuts, track changes, footnotes, equations, mail merge, encryption, every import and export format, and Word file validity.
+
+```bash
+pip install playwright python-docx && python3 -m playwright install chromium
+npm run serve &
+python3 tests/e2e_test.py
+```
+
+The **Tests** workflow runs the same suite on every push.

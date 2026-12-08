@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: End to end tests (every command)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: |
+          pip install playwright python-docx
+          python -m playwright install --with-deps chromium
+      - run: node scripts/check.mjs
+      - name: Run the test suite
+        run: |
+          node scripts/serve.mjs &
+          sleep 2
+          python tests/e2e_test.py

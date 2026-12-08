@@ -31,7 +31,7 @@ async def open_doc(page, tpl=None):
 
 
 async def shot(page, name):
-    await page.wait_for_timeout(350)
+    await page.wait_for_timeout(1000)
     await page.screenshot(path=os.path.join(OUT, name + '.png'))
     print('saved', name)
 
@@ -108,6 +108,31 @@ async def main():
         # 9. Word count
         await pg.evaluate("CW.run('wordCount')")
         await shot(pg, 'word-count')
+        await pg.keyboard.press('Escape')
+
+        # 9b. Track changes, footnotes and equations
+        await open_doc(pg, 'report')
+        await pg.evaluate("""() => { CW.App.doc.author = 'Priya Shah'; const p = document.querySelectorAll('#editor p')[2]; const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); CW.Editor.saveSelection(); CW.Features.Footnotes.insert(); }""")
+        await pg.keyboard.type('Source: internal finance data, December 2026.')
+        await pg.evaluate("""() => { const h = document.querySelector('#editor h1'); const p = h.nextElementSibling; const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); CW.Editor.saveSelection(); CW.Editor.insertInline(CW.Equation.html('g = \\\\frac{R_{2026} - R_{2025}}{R_{2025}}')); CW.App.doc.track = true; document.body.classList.add('tracking'); }""")
+        await pg.keyboard.type(' Growth was the strongest in five years.')
+        await pg.evaluate("""() => { const p = document.querySelectorAll('#editor p')[2]; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); w.nextNode(); const t = w.currentNode; const i = t.nodeValue.indexOf('across every region'); const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 'across every region'.length); getSelection().removeAllRanges(); getSelection().addRange(r); }""")
+        await pg.keyboard.press('Delete')
+        await pg.evaluate("CW.App.tab = 'review'; CW.App.renderRibbon(); CW.Features.Pane.show('changes'); document.getElementById('canvas').scrollTop = 200")
+        await shot(pg, 'track-changes')
+        await pg.evaluate("CW.App.tab = 'references'; CW.App.renderRibbon(); document.getElementById('commentPane').hidden = true; document.getElementById('canvas').scrollTop = 99999")
+        await shot(pg, 'footnotes-equations')
+
+        # 9c. Design themes
+        await open_doc(pg, 'proposal')
+        await pg.evaluate("CW.App.tab = 'design'; CW.run('designTheme', 'elegant'); CW.App.renderRibbon()")
+        await shot(pg, 'design-themes')
+        await pg.evaluate("CW.run('designTheme', 'codexus')")
+
+        # 9d. Mail merge
+        await open_doc(pg, 'letter')
+        await pg.evaluate("""() => { CW.Features.Merge.setData(CW.Features.parseCSV('Name,Company\\nPriya Shah,Northwind Labs\\nDaniel Wong,Blue Harbor')); const ps = document.querySelectorAll('#editor p'); const p = [...ps].find(x => x.textContent.startsWith('Dear')); p.innerHTML = 'Dear '; const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); CW.Editor.saveSelection(); CW.Features.Merge.field('Name'); CW.App.tab = 'mailings'; CW.App.renderRibbon(); }""")
+        await shot(pg, 'mail-merge')
         await ctx.close()
 
         # 10. Dark mode

@@ -129,8 +129,8 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/Codexus-Write-$VERSION-Android.apk"
-          cp android/app/build/outputs/bundle/release/app-release.aab "out/Codexus-Write-$VERSION-Android-PlayStore.aab"
+          cp android/app/build/outputs/apk/release/app-release.apk "out/Codexus-Write-Android.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "out/Codexus-Write-Android-PlayStore.aab"
       - uses: actions/upload-artifact@v4
         with:
           name: android
@@ -167,7 +167,7 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out/Payload
           cp -R build/ios/Build/Products/Release-iphoneos/App.app out/Payload/
-          cd out && zip -qr "Codexus-Write-$VERSION-iOS.ipa" Payload && rm -rf Payload
+          cd out && zip -qr "Codexus-Write-iOS.ipa" Payload && rm -rf Payload
       - uses: actions/upload-artifact@v4
         with:
           name: ios
@@ -187,7 +187,7 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out
-          cd harmonyos && zip -qr "../out/Codexus-Write-$VERSION-HarmonyOS-Project.zip" . -x "*/build/*" "oh_modules/*"
+          cd harmonyos && zip -qr "../out/Codexus-Write-HarmonyOS-Project.zip" . -x "*/build/*" "oh_modules/*"
       - uses: actions/upload-artifact@v4
         with:
           name: harmonyos
@@ -202,7 +202,7 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out
-          cd src && zip -qr "../out/Codexus-Write-$VERSION-Web.zip" .
+          cd src && zip -qr "../out/Codexus-Write-Web.zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: web

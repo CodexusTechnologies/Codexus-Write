@@ -64,7 +64,11 @@
 
       <aside class="pane pane-right" id="commentPane" aria-label="Comments">
         <div class="pane-head">
-          <strong>Comments</strong>
+          <div class="seg" id="rightSeg">
+            <button data-r="comments" class="on">Comments</button>
+            <button data-r="changes">Changes</button>
+            <button data-r="checker">Editor</button>
+          </div>
           <button class="icon-btn pane-close" data-cmd="toggleComments" title="Close"></button>
         </div>
         <div class="pane-body" id="commentList"></div>
@@ -109,6 +113,9 @@
   <script src="js/templates.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/equation.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
 </body>
 </html>

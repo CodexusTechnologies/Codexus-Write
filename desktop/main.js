@@ -99,7 +99,7 @@ function buildMenu() {
       ...(isMac ? [] : [{ type: 'separator' }, { role: 'quit', label: 'Exit' }])
     ] },
     { label: 'Edit', submenu: [
-      { role: 'undo' }, { role: 'redo' }, { type: 'separator' },
+      { label: 'Undo', accelerator: 'CmdOrCtrl+Z', click: () => send('undo') }, { label: 'Redo', accelerator: isMac ? 'Cmd+Shift+Z' : 'Ctrl+Y', click: () => send('redo') }, { type: 'separator' },
       { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'pasteAndMatchStyle', label: 'Paste as Plain Text' }, { role: 'selectAll' },
       { type: 'separator' },
       { label: 'Find…', accelerator: 'CmdOrCtrl+F', click: () => send('find') },

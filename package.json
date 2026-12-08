@@ -1,7 +1,7 @@
 {
   "name": "codexus-write",
   "productName": "Codexus Write",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Codexus Write is a complete writing studio for documents, reports, letters and books on Windows, macOS, Android, iOS and HarmonyOS.",
   "homepage": "https://github.com/CodexusTechnologies/Codexus-Write",
   "repository": {
@@ -87,7 +87,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Codexus Write",
-      "artifactName": "Codexus-Write-Setup-${version}-Windows-${arch}.${ext}",
+      "artifactName": "Codexus-Write-Setup-Windows-${arch}.${ext}",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
@@ -102,7 +102,7 @@
           ]
         }
       ],
-      "artifactName": "Codexus-Write-${version}-macOS-universal.${ext}"
+      "artifactName": "Codexus-Write-macOS-universal.${ext}"
     },
     "dmg": {
       "title": "Codexus Write ${version}"
@@ -115,7 +115,7 @@
         "deb"
       ],
       "maintainer": "Codexus Technologies",
-      "artifactName": "Codexus-Write-${version}-Linux-${arch}.${ext}"
+      "artifactName": "Codexus-Write-Linux-${arch}.${ext}"
     }
   }
 }
