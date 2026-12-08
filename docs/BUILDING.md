@@ -51,7 +51,7 @@ npm run harmony:sync  # then open the harmonyos folder in DevEco Studio
 The workflow `.github/workflows/release.yml` builds every installer and publishes a GitHub release.
 
 1. Update `version` in `package.json`, `harmonyos/AppScope/app.json5` and `docs/RELEASE_NOTES.md`.
-2. Commit, then create and push a tag: `git tag v1.0.1 && git push origin v1.0.1`.
+2. Commit and push to `main`. A change to the version in `package.json` starts the build automatically (pushing a tag such as `v1.0.1` works too).
 3. Wait for the **Build installers and publish release** workflow to finish. The files appear on the Releases page.
 
 You can also start the workflow by hand from the Actions tab.

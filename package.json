@@ -29,11 +29,11 @@
     "harmony:sync": "node scripts/harmony-sync.mjs"
   },
   "devDependencies": {
-    "@capacitor/android": "8.3.8",
-    "@capacitor/cli": "8.3.8",
-    "@capacitor/core": "8.3.8",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3",
     "@capacitor/filesystem": "8.1.6",
-    "@capacitor/ios": "8.3.8",
+    "@capacitor/ios": "8.6.3",
     "@capacitor/share": "8.0.3",
     "@capacitor/splash-screen": "8.0.2",
     "@capacitor/status-bar": "8.0.4",
@@ -92,7 +92,7 @@
       "uninstallerIcon": "build/icon.ico"
     },
     "mac": {
-      "icon": "build/icon.png",
+      "icon": "build/icon.icns",
       "category": "public.app-category.productivity",
       "target": [
         {

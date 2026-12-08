@@ -64,6 +64,7 @@ def splash(w, h, scale=0.22):
 for n in (192, 256, 512):
     icon(n).save(p('src', 'assets', f'icon-{n}.png'))
 SRC.save(p('build', 'icon.png'))
+SRC.save(p('build', 'icon.icns'))
 icon(256).save(p('build', 'icon.ico'), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
 # Android

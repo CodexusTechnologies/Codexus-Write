@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "v*"
+    branches:
+      - main
+    paths:
+      - "package.json"
+      - ".github/workflows/release.yml"
   workflow_dispatch:
 
 permissions:
@@ -98,7 +103,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: npx cap sync android
       - name: Restore release signing key
